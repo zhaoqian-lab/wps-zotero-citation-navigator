@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>选择参考文献</title>
+<style>
+  body { font: 15px "Microsoft YaHei", sans-serif; margin: 18px; color: #172235; }
+  form { display: flex; gap: 10px; align-items: center; }
+  select, button { font: inherit; padding: 6px 10px; }
+  #error { color: #a4262c; margin-block: 12px; }
+</style>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+<form id="references">
+  <label for="number">文献编号</label>
+  <select id="number"></select>
+  <button>跳转</button>
+</form>
+<p role="alert" id="error"></p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const errorMessage = document.getElementById("error");
+  const select = document.getElementById("number");
+  const form = document.getElementById("references");
+  const state = JSON.parse(Application.PluginStorage.getItem(zoteroChoiceKey) || "null");
+  if (!state || !state.options.length) {
+    form.hidden = true;
+    errorMessage.textContent = "找不到原引用。请返回正文后重试。";
+    return;
+  }
+
+  for (const number of state.options) {
+    select.add(new Option("[" + number + "]", String(number)));
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    try {
+      OnZoteroChooseReference(Number(select.value), state);
+      Application.PluginStorage.removeItem(zoteroChoiceKey);
+      window.close();
+    } catch (error) {
+      errorMessage.textContent = error.message;
+    }
+  });
+});
+</script>
+</body>
+</html>
+

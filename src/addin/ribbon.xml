@@ -1,0 +1,19 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnZoteroAddInLoad">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="ZoteroCitationNavigation" label="引文跳转">
+        <group id="ZoteroCitationNavigationGroup" label="Zotero 引文">
+          <button id="ZoteroJumpToReference" label="跳到参考文献" size="large" getImage="GetZoteroRibbonIcon"
+                  screentip="跳到参考文献"
+                  supertip="按住 Ctrl 点击正文引文编号即可直达。也可以先把光标放到编号上，再点此按钮。"
+                  onAction="OnZoteroJump"/>
+          <button id="ZoteroReturnToCitation" label="返回引文" size="large" getImage="GetZoteroRibbonIcon"
+                  screentip="返回上次跳转的正文引文"
+                  supertip="回到上次从正文跳转前的位置。按住 Ctrl 点击文末编号，可跳到对应的正文引文。"
+                  onAction="OnZoteroReturn"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
+

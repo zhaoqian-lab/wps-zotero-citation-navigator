@@ -1,0 +1,56 @@
+﻿WPS 引文跳转 1.3.1 安装教程
+
+一、安装前
+
+适用于 Windows 10 或 11 上支持「WPS 加载项」的桌面版 WPS 文字。
+引文跳转已在 WPS 12.1.0.29670 上验证。不同 WPS 版本的菜单位置可能略有差异。
+请使用平时写论文的 Windows 账户安装。
+
+二、在另一台电脑安装
+
+1. 把 ZIP 压缩包复制到目标电脑。右键选择「全部解压缩」，打开解压后的文件夹。
+2. 保存正在编辑的文件，关闭所有 WPS 窗口。
+3. 双击「安装引文跳转.exe」，阅读提示后点「确定」，等到出现「安装完成」。
+4. 打开 WPS 文字和一份带 Zotero 数字引文的论文副本。若 WPS 弹出加载提示，核对名称为
+   wps-zotero-navigator，再点「确定」。
+5. 在 WPS 顶部找到「引文跳转」选项卡。成功后可直接在论文里使用。
+
+程序会安装引文跳转和 Ctrl＋单击助手，并在当前用户的启动文件夹创建「WPS 引文跳转」
+快捷方式。安装后会尝试立即启动助手。以后登录 Windows 时会再次启动。
+
+三、验证跳转
+
+1. 按住 Ctrl，单击正文引文的数字，例如 [1] 里的 1。WPS 应滚到文末对应的 [1]。
+2. 再按住 Ctrl，单击刚跳到的文末编号。应返回刚才的正文位置。
+3. 再跳到文末，按住 Ctrl 单击另一条编号，例如 [2]。应到正文首次引用 [2] 的位置。
+4. 在论文副本中用 Zotero 的「Refresh」重排编号后，可以按刷新后的数字继续跳转。
+
+请点编号本身。此功能对应 Zotero 生成的数字引文和参考书目，例如 [1] 或 [3,4]。
+
+四、常见问题
+
+• 还是找不到「引文跳转」
+  在 WPS 文字打开「工具」→「WPS 加载项」。选择 wps-zotero-navigator。
+  如果显示禁用，点「启用」和「确定」，然后关闭并重新打开 WPS。
+
+• 工具栏按钮可用，Ctrl＋单击没反应
+  按 Win＋R，输入 shell:startup，回车。在打开的文件夹双击「WPS 引文跳转」快捷方式，
+  再回 WPS 按住 Ctrl 点击编号。之后登录 Windows 时会通过该快捷方式自动启动。
+
+• 需要添加、编辑或刷新引文
+  这些操作由 WPS 中独立的 Zotero 工具栏负责。请在目标电脑打开 Zotero 桌面端，
+  再在 WPS 的 Zotero 页测试「Add/Edit Citation」。
+  如果缺少这个工具栏，可在与本机相同的 WPS 版本上从目标机 Zotero 安装目录的
+  integration\word-for-windows 文件夹取得 Zotero.dotm。通过任务管理器定位目标机
+  wps.exe 的文件夹，退出 WPS 后，把 Zotero.dotm 复制到该文件夹下的 startup 子目录。
+  重开 Zotero 和 WPS，核对 Zotero 标签。这个兼容安装方法取决于目标电脑的 WPS 版本。
+
+• Windows 或单位电脑拦截安装
+  本安装程序和手势助手是本地自制、未签名的程序。请让电脑管理员审核此压缩包。
+  压缩包中的「源码」文件夹可供核对。
+
+参考
+WPS 加载项部署说明
+https://open.wps.cn/documents/app-integration-dev/wps365/client/wpsoffice/wps-integration-mode/wps-addin-development/wps-addin-development-instructions
+Zotero 官方模板所在目录
+https://www.zotero.org/support/word_processor_plugin_manual_installation
